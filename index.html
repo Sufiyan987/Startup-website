@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheStartup - Business Theme</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --dark-color: #2b2d42;
+            --light-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        /* Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: black !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .hero-image {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-titles {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 50px;
+            font-weight: bold;
+        }
+        .section-subtitles {
+            color: #666;
+        }
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .feature-box h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        .about-image {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 20px;
+            height: 50px;
+        }
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        .service-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            width: 280px;
+        }
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon {
+            color: black;
+            margin-bottom: 20px;
+            margin-left: 60px;
+            display: flex;
+            justify-content: center;
+        }
+        .service-box h3 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font: optional;
+            display: flex;
+            justify-content: center;
+        }
+        /* Portfolio Section */
+        .portfolio {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-info {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        .portfolio-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background-color: white;
+        }
+        .testimonial-box {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .testimonial-box::before {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(67, 97, 238, 0.2);
+            font-family: Georgia, serif;
+        }
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        .pp1{
+            color: rgb(48, 47, 47);
+            font-size: 20px;
+            margin-bottom: 50px;
+        }
+        .p1{
+            color: #000000;
+            font-size: 40px;
+        }
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .author-info h4 {
+            font-weight: 600;
+            margin-bottom: 0;
+            color: var(--dark-color);
+        }
+        .author-info p {
+            margin-bottom: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        /* Team Section */
+        .team {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        .member-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .team-member:hover .member-image {
+            border-color: var(--primary-color);
+        }
+        .member-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        .member-info p {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .social-icons a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+        .contact-form {
+            background-color: #f8f9fa;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+        }
+        .contact-info {
+            padding: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px;
+            height: 100%;
+        }
+        .contact-info h3 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            margin-bottom: 20px;
+        }
+        .contact-info-item {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .contact-info-item i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .footer-links h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-links h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        .footer-newsletter p {
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .form-control-footer {
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding: 12px 20px;
+        }
+        .btn-footer {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 0 30px 30px 0;
+            padding: 0 20px;
+            color: white;
+            height: 48px;
+        }
+        .btn-footer:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .footer-social a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        .footer-social a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #bbb;
+        }
+        .btn-customss{
+            border: 1px solid black;
+            border-radius: 30px;
+            width: 100px;
+            display: flex;
+            justify-content: center;
+        }
+        .p12{
+            font-size: 1.2rem;
+            color: #4d4c4c;
+            display: flex;
+            justify-content: center;
+        }
+        .btn-get-started{
+            display: flex;
+            justify-content: center;
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            color: white;
+            background-color: var(--primary-color);
+            margin: 28px;
+            width: 150px;
+            height: 40px;
+        }
+        .btn-get-started:hover{
+            color: #000000;
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 20px;
+        }
+        .imaging{
+            width: 400px;
+            height: 300px;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .content-section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .content-section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .content-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #3498db;
+            border-radius: 2px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .content-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .card-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .content-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        .card-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .card-description {
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .card-date {
+            display: flex;
+            align-items: center;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        .card-date i {
+            margin-right: 8px;
+        }
+        .read-more-link {
+            display: inline-flex;
+            align-items: center;
+            color: #3498db;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .read-more-link:hover {
+            color: #2980b9;
+        }
+        .read-more-link i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        .read-more-link:hover i {
+            transform: translateX(3px);
+        }
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 40px 15px;
+            }
+            .content-section-title h2 {
+                font-size: 2rem;
+            }
+            .content-section-title::after {
+                width: 60px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .content-card {
+                max-width: 100%;
+            }
+            .card-image {
+                height: 180px;
+            }
+            .card-tag {
+                top: 15px;
+                left: 15px;
+                padding: 4px 10px;
+                font-size: 0.75rem;
+            }
+            .card-content {
+                padding: 20px;
+            }
+            .card-title {
+                font-size: 1.2rem;
+                margin-bottom: 12px;
+            }
+            .card-description {
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+            .card-meta {
+                margin-top: 15px;
+                padding-top: 15px;
+            }
+            .card-date {
+                font-size: 0.85rem;
+            }
+            .read-more-link {
+                font-size: 0.9rem;
+            }
+        }
+        /* Extra Small Mobile Devices */
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 30px 12px;
+            }
+            .content-section-title h2 {
+                font-size: 1.8rem;
+            }
+            .content-section-title::after {
+                width: 50px;
+            }
+            .card-image {
+                height: 160px;
+            }
+            .card-tag {
+                top: 12px;
+                left: 12px;
+                padding: 3px 8px;
+                font-size: 0.7rem;
+            }
+            .card-content {
+                padding: 18px;
+            }
+            .card-title {
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+            }
+            .card-description {
+                font-size: 0.9rem;
+                margin-bottom: 12px;
+            }
+            .card-meta {
+                margin-top: 12px;
+                padding-top: 12px;
+            }
+            .card-date {
+                font-size: 0.8rem;
+            }
+            .read-more-link {
+                font-size: 0.85rem;
+            }
+        }     
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-image {
+                margin-top: 30px;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                margin-top: 30px;
+            }
+        }
+        .images1{
+          width: 40px;
+          height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img class="images1" src="logo.png" alt="logo">TheStartup</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <a href="#" class="btn btn-custom ms-3">Join us</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1>We give the power back to the user</h1>
+                    <p>Content marketing is nothing but offering users value.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#" class="btn btn-custom">Explore us</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="meeting.avif" alt="Business Innovation" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Services we provide</h2>
+                <p class="section-subtitle">Content marketing is nothing but offering users value.It is not just about traffic minion customers.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <h3>Web Design</h3>
+                        <p>Content marketing is nothing but offering users value.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3>Web Deisgn</h3>
+                        <p>Content marketing is nothing but offering users value.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        <h3>E-Commerce</h3>
+                        <p>Content marketing is nothing but offering users value.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="photo-1544168190-79c17527004f.avif" alt="About Us" class="">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="">Our Philosophy</h2>
+                    <p class="pp1">The automated process starts as soon as your clothes go into the machine. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.</p>
+                    <p class="pp1">Interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.</p>
+                    <p class="pp1">CEO, Consulto</p>
+                    <p class="p1">Capcilena Hanry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Affordable pricing plan</h2>
+                <p class="section-subtitle">Content marketing is nothing but offering users value. It is not just about traffic minion consectetur adipiscing elitd do eiusmod tempor incididun.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <div class="btn-customss">Basic Plan</div>
+                        </div>
+                        <h3>700$</h3>
+                        <p>Content marketing is nothing but offering users value.</p>
+                        <br>
+                        <p class="p12">Increase traffic 50%</p>
+                        <p class="p12">Social Media Marketing</p>
+                        <p class="p12">10 Free Optimization</p>
+                        <p class="p12">24/7 support</p>
+                        <div class="btn-get-started">Get Started Now</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <div class="btn-customss">Basic Plan</div>
+                        </div>
+                        <h3>700$</h3>
+                        <p>Content marketing is nothing but offering users value.</p>
+                        <br>
+                        <p class="p12">Increase traffic 50%</p>
+                        <p class="p12">Social Media Marketing</p>
+                        <p class="p12">10 Free Optimization</p>
+                        <p class="p12">24/7 support</p>
+                        <div class="btn-get-started">Get Started Now</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <div class="btn-customss">Basic Plan</div>
+                        </div>
+                        <h3>700$</h3>
+                        <p>Content marketing is nothing but offering users value.</p>
+                        <br>
+                        <p class="p12">Increase traffic 50%</p>
+                        <p class="p12">Social Media Marketing</p>
+                        <p class="p12">10 Free Optimization</p>
+                        <p class="p12">24/7 support</p>
+                        <div class="btn-get-started">Get Started Now</div>
+                    </div>
+                </div>      
+            </div>
+        </div>
+    </section>
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Some more features that seal the deal and convert the customer</h2>
+                <p class="section-subtitle">Start the Automated process.</p>
+                <p class="section-subtitles">The automated process starts as soon as your clothes go into the machine. Duis cursus, mi quis viverra ornare.</p>
+                <p class="section-subtitle">The automated process starts.</p>
+                <p class="section-subtitles">The automated process starts as soon as your clothes go into the machine. Duis cursus, mi quis viverra ornare.</p>
+                <p class="section-subtitle">Automated process starts.</p>
+                <p class="section-subtitles">The automated process starts as soon as your clothes go into the machine. Duis cursus, mi quis viverra ornare.</p>
+                <p class="section-subtitle">Process the automated magic.</p>
+                <p class="section-subtitles">The automated process starts as soon as your clothes go into the machine. Duis cursus, mi quis viverra ornare.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="ecommerce.avif" alt="Project 1" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>E-Commerce Platform</h3>
+                                <p>Web Development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="finance.avif" alt="Project 2" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Finance App</h3>
+                                <p>Mobile Application</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="dashboard.avif" alt="Project 3" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Dashboard Analytics</h3>
+                                <p>Data Visualization</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="learning.avif" alt="Project 4" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Learning Platform</h3>
+                                <p>Education Technology</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="healthcare.avif" alt="Project 5" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Healthcare System</h3>
+                                <p>Health Technology</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="client.avif" alt="Project 6" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Real Estate App</h3>
+                                <p>Mobile Application</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="saad-manzoor-c3FaSSL1xj0-unsplash.jpg" alt="About Us" class="imaging">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="">"Process starts as soon as your clothes commodo diam libero vitae.</h2>
+                    <p class="pp1">The automated process starts as soon as your clothes go into 
+                                    the machine. Duis cursus, mi quis viverra ornare, eros dolor 
+                                    interdum nulla, ut commodo diam libero vitae erat. Aenean 
+                                    faucibus nibh et justo cursus id rutrum lorem imperdiet.</p>
+                    <p class="p1">- Robert Brown </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="main-container">
+        <div class="content-section-title">
+            <h2>Our Latest Blog</h2>
+        </div>
+        
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="content-card">
+                <div class="card-image">
+                    <img src="blog3.jpg.webp" alt="Urban automation">
+                    <span class="card-tag">Urban</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Starts the automated process.</h3>
+                    <p class="card-description">The automated process starts as soon as your clothes go into the machine.</p>
+                    <div class="card-meta">
+                        <div class="card-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>May 15, 2023</span>
+                        </div>
+                        <a href="#" class="read-more-link">
+                            Read More
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="content-card">
+                <div class="card-image">
+                    <img src="blog2.jpg.webp" alt="Urban lifestyle">
+                    <span class="card-tag">Urban</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Starts the automated process.</h3>
+                    <p class="card-description">The automated process starts as soon as your clothes go into the machine.</p>
+                    <div class="card-meta">
+                        <div class="card-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>May 10, 2023</span>
+                        </div>
+                        <a href="#" class="read-more-link">
+                            Read More
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="content-card">
+                <div class="card-image">
+                    <img src="blog1.jpg.webp" alt="Smart home automation">
+                    <span class="card-tag">Urban</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Starts the automated process.</h3>
+                    <p class="card-description">The automated process starts as soon as your clothes go into the machine.</p>
+                    <div class="card-meta">
+                        <div class="card-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>May 5, 2023</span>
+                        </div>
+                        <a href="#" class="read-more-link">
+                            Read More
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="">Get in touch with our team</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Your Email">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Phone">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Subject">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="5" placeholder="Your Message"></textarea>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-custom">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p>Feel free to reach out to us with any questions or inquiries. Our team is always ready to help.</p>
+                        <div class="contact-info-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Business Street, Suite 100, New York, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="bi bi-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@thestartup.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-logo">TheStartup</div>
+                    <p>We provide innovative technology solutions to help businesses grow and succeed in the digital age.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Portfolio</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="footer-links">
+                        <h3>Services</h3>
+                        <ul>
+                            <li><a href="#">Web Development</a></li>
+                            <li><a href="#">Mobile Apps</a></li>
+                            <li><a href="#">Cloud Solutions</a></li>
+                            <li><a href="#">Digital Marketing</a></li>
+                            <li><a href="#">Consulting</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-newsletter">
+                        <h3>Subscribe to Our Newsletter</h3>
+                        <p>Stay updated with our latest news and offers.</p>
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-footer" placeholder="Your Email">
+                            <button class="btn-footer" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TheStartup. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
